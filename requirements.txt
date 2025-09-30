@@ -2,6 +2,7 @@ fastapi
 uvicorn
 openai
 python-dotenv
-requestssqlalchemy
+requests
+sqlalchemy
 gunicorn
 psycopg2-binary
