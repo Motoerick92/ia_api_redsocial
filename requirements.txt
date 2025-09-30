@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+openai
+python-dotenv
+requestssqlalchemy
+gunicorn
+psycopg2-binary

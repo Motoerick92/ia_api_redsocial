@@ -1,0 +1,12 @@
+# Entorno virtual de Python
+venv/
+
+# Archivos de cache de Python
+__pycache__/
+*.pyc
+
+# Archivo de variables de entorno. ¡No subir secretos a GitHub!
+.env
+
+# Base de datos local
+social_api.db

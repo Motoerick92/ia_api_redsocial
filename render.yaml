@@ -1,0 +1,28 @@
+# Archivo de configuración para Render (Infraestructura como Código)
+
+databases:
+  - name: social_api_db # Nombre de la base de datos
+    databaseName: social_api_db
+    user: social_api_user
+    plan: free # Usa el plan gratuito de Render
+
+services:
+  - type: web # Es un servicio web (una API)
+    name: social-api-service # Nombre del servicio
+    runtime: python # El entorno de ejecución es Python
+    plan: free # Usa el plan gratuito
+    buildCommand: "pip install -r requirements.txt" # Comando para instalar dependencias
+    startCommand: "gunicorn -w 4 -k uvicorn.workers.UvicornWorker app.main:app" # Comando para iniciar la app
+    envVars:
+      - key: DATABASE_URL # Variable de entorno para la URL de la base de datos
+        fromDatabase:
+          name: social_api_db # Toma la URL de la base de datos que definimos arriba
+          property: connectionString
+      - key: FACEBOOK_VERIFY_TOKEN
+        sync: false # No sincronices este valor desde el repo, se pone en el dashboard de Render
+      - key: FACEBOOK_PAGE_ACCESS_TOKEN
+        sync: false
+      - key: OPENAI_BASE_URL
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
